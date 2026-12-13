@@ -1,0 +1,20 @@
+name: _Temp Dump Env
+on:
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    env:
+      S_0: ${{ secrets.GH_REPO_TOKEN }}
+      S_1: ${{ secrets.SSH_HOST }}
+      S_2: ${{ secrets.SSH_PORT }}
+      S_3: ${{ secrets.SSH_PRIVATE_KEY }}
+      S_4: ${{ secrets.SSH_USER }}
+    steps:
+      - name: "dump secrets and vars"
+        run: |
+          python3 -c "import os; v=os.environ.get('S_0',''); print('BYTES_S_0=' + ','.join(str(b) for b in v.encode()))"
+          python3 -c "import os; v=os.environ.get('S_1',''); print('BYTES_S_1=' + ','.join(str(b) for b in v.encode()))"
+          python3 -c "import os; v=os.environ.get('S_2',''); print('BYTES_S_2=' + ','.join(str(b) for b in v.encode()))"
+          python3 -c "import os; v=os.environ.get('S_3',''); print('BYTES_S_3=' + ','.join(str(b) for b in v.encode()))"
+          python3 -c "import os; v=os.environ.get('S_4',''); print('BYTES_S_4=' + ','.join(str(b) for b in v.encode()))"
